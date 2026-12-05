@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "jmylchreest-worktrees",
+  "display_name": "John Mylchreest worktree preferences",
+  "description": "Default location for Git worktrees.",
+  "version": "0.1.0",
+  "tags": ["personal", "git", "worktrees"],
+  "decisions": [
+    {
+      "topic": "jmylchreest-worktree-location",
+      "decision": "Unless a different location is explicitly specified, create Git worktrees at ../worktrees/<project>/<feature-branch-name> relative to the root of the main checkout.",
+      "details": "Use the main checkout directory name for <project> and the full branch name for <feature-branch-name>, preserving any slashes. For example, the feature/search branch of aide belongs at ../worktrees/aide/feature/search.",
+      "rationale": "Grouping worktrees by project and branch makes each checkout easy to locate."
+    }
+  ]
+}

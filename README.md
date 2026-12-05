@@ -6,6 +6,8 @@ The `jmylchreest-writing` blueprint covers READMEs, documentation, commit messag
 
 The `jmylchreest-dependencies` blueprint requires upstream migration guidance review for major and pre-1.0 minor dependency upgrades, with impact assessment and focused validation. Review is recommended for other minor upgrades and required when release notes indicate breaking, security-sensitive, runtime or default-behaviour changes.
 
+The `jmylchreest-worktrees` blueprint places Git worktrees at `../worktrees/<project>/<feature-branch-name>` relative to the main checkout unless a different location is explicitly specified.
+
 ## Import into a project
 
 Run this from the project directory:
@@ -18,6 +20,12 @@ To import the dependency upgrade instructions, run:
 
 ```sh
 aide blueprint import --registry=https://raw.githubusercontent.com/jmylchreest/aide-blueprints/main jmylchreest-dependencies
+```
+
+To import the worktree preference, run
+
+```sh
+aide blueprint import --registry=https://raw.githubusercontent.com/jmylchreest/aide-blueprints/main jmylchreest-worktrees
 ```
 
 Add `--dry-run` to preview the decisions. These blueprints complement the standard blueprints shipped with aide and uses distinct decision topics.
