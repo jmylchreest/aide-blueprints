@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "display_name": "All John Mylchreest preferences",
+  "name": "jmylchreest-all",
+  "description": "All personal blueprints for dependency upgrades, Git worktrees and technical writing.",
+  "version": "0.1.0",
+  "includes": [
+    "jmylchreest-dependencies",
+    "jmylchreest-worktrees",
+    "jmylchreest-writing"
+  ],
+  "decisions": []
+}

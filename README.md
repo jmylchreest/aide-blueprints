@@ -10,7 +10,13 @@ The `jmylchreest-worktrees` blueprint places Git worktrees at `../worktrees/<pro
 
 ## Import into a project
 
-Run this from the project directory:
+To import all personal blueprints, run this from the project directory.
+
+```sh
+aide blueprint import --registry=https://raw.githubusercontent.com/jmylchreest/aide-blueprints/main jmylchreest-all
+```
+
+To import only the writing preferences, run
 
 ```sh
 aide blueprint import --registry=https://raw.githubusercontent.com/jmylchreest/aide-blueprints/main jmylchreest-writing
