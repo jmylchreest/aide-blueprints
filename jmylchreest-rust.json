@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "jmylchreest-rust",
+  "display_name": "John Mylchreest Rust preferences",
+  "description": "Personal defaults for Rust dev builds, integration tests, worktree builds and artifact cleanup.",
+  "version": "0.1.0",
+  "tags": ["personal", "rust"],
+  "includes": [
+    "jmylchreest-rust-dev-profile",
+    "jmylchreest-rust-integration-tests",
+    "jmylchreest-rust-worktree-builds",
+    "jmylchreest-rust-artifact-cleanup"
+  ],
+  "decisions": []
+}

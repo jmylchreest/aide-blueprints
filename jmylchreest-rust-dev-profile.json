@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "jmylchreest-rust-dev-profile",
+  "display_name": "John Mylchreest Rust dev profile preferences",
+  "description": "Keep development builds small while preserving workspace debugging.",
+  "version": "0.1.0",
+  "tags": ["personal", "rust", "cargo"],
+  "decisions": [
+    {
+      "topic": "jmylchreest-rust-dev-profile",
+      "decision": "Keep full debug info for workspace crates, disable it for dependencies by default, and prefer unpacked split debug info on supported targets. Re-enable debug info for individual dependencies when you need to debug them.",
+      "details": "Use debug = \"full\" and, where supported, split-debuginfo = \"unpacked\" in [profile.dev]. Set debug = false in [profile.dev.package.\"*\"] for non-workspace packages. Use a named package override when debugging a dependency. If source-line backtraces are enough for a workflow, debug = \"line-tables-only\" is a smaller option that omits local variable information. Keep the split debug files with local builds that need them. A profile change can leave old artifacts behind, so consider a one-off clean of the affected target when reclaiming that space matters.",
+      "rationale": "Most debugging happens in workspace code. Keeping its debug information and reducing duplicated or unused symbols makes dev and test builds smaller."
+    }
+  ]
+}

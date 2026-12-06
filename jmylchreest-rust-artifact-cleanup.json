@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "jmylchreest-rust-artifact-cleanup",
+  "display_name": "John Mylchreest Rust artifact cleanup preferences",
+  "description": "Reclaim disposable agent build output at teardown and review cleanup for long-lived checkouts.",
+  "version": "0.1.0",
+  "tags": ["personal", "rust", "cargo", "maintenance"],
+  "decisions": [
+    {
+      "topic": "jmylchreest-rust-artifact-cleanup",
+      "decision": "Tie cleanup of agent build output to successful worktree teardown and preview cleanup for long-lived checkouts.",
+      "details": "Keep build output inside the worktree by default so removing the worktree also removes its output. For external targets or intermediate directories, have the harness record which paths it created and remove only those dedicated paths after all builds using them stop and the worktree is removed. After a toolchain update, review cargo sweep --dry-run --installed for idle long-lived checkouts. Prefer a weekly dry-run report for any scheduled sweep. Use age-based deletion when reclaiming space justifies rebuilding artifacts Cargo may still reuse. On snapshotting filesystems, keep regenerable targets and compiler caches outside snapshot scope when snapshots would retain their blocks.",
+      "rationale": "Worktree teardown gives disposable artifacts a clear lifetime. A cleanup preview gives long-lived checkouts a chance to retain useful build output."
+    }
+  ]
+}

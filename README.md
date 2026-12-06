@@ -8,9 +8,11 @@ The `jmylchreest-dependencies` blueprint requires upstream migration guidance re
 
 The `jmylchreest-worktrees` blueprint places Git worktrees at `../worktrees/<project>/<feature-branch-name>` relative to the main checkout unless a different location is explicitly specified.
 
+The opt-in `jmylchreest-rust` bundle covers smaller dev builds with workspace debug info, one integration test binary per package by default, isolated Cargo build state across worktrees and artifact cleanup tied to worktree teardown. Each Rust blueprint can also be imported individually.
+
 ## Import into a project
 
-To import all personal blueprints, run this from the project directory.
+To import the general-purpose personal blueprints, run this from the project directory.
 
 ```sh
 aide blueprint import --registry=https://raw.githubusercontent.com/jmylchreest/aide-blueprints/main jmylchreest-all
@@ -34,7 +36,15 @@ To import the worktree preference, run
 aide blueprint import --registry=https://raw.githubusercontent.com/jmylchreest/aide-blueprints/main jmylchreest-worktrees
 ```
 
-Add `--dry-run` to preview the decisions. These blueprints complement the standard blueprints shipped with aide and uses distinct decision topics.
+To import the personal Rust preferences, run this from a Rust project.
+
+```sh
+aide blueprint import --registry=https://raw.githubusercontent.com/jmylchreest/aide-blueprints/main jmylchreest-rust
+```
+
+The bundle includes `jmylchreest-rust-dev-profile`, `jmylchreest-rust-integration-tests`, `jmylchreest-rust-worktree-builds` and `jmylchreest-rust-artifact-cleanup`. You can use any of those names in the import command to apply just that preference.
+
+Add `--dry-run` to preview the decisions. These blueprints complement the standard blueprints shipped with aide and use distinct decision topics.
 
 ## Configure the registry
 
